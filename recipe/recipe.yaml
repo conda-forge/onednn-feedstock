@@ -1,14 +1,14 @@
 context:
   name: oneDNN
   version: "3.15"
-  build: 0
+  build: 1
   desc_omp: In this package oneDNN is built with the OpenMP CPU runtime.
   desc_tbb: In this package oneDNN is built with the TBB CPU runtime.
   desc_threadpool: |
     In this package oneDNN is built with the Threadpool CPU runtime.
     oneDNN requires the user to implement a Threadpool interface to enable
     the library to perform computations using multiple threads.
-  desc_dpcpp: In this package oneDNN is built with the DPC++ CPU and GPU runtimes.
+  desc_dpcpp: In this package oneDNN is built with the OpenMP CPU runtime and the SYCL GPU runtime.
 
 recipe:
   name: onednn-split
@@ -45,7 +45,7 @@ outputs:
         - if: osx
           then: llvm-openmp
       host:
-        - if: dnnl_cpu_runtime in ("tbb", "dpcpp")
+        - if: dnnl_cpu_runtime == "tbb"
           then: tbb-devel
       run_exports:
         - ${{ pin_subpackage("onednn", upper_bound="x") }}
