@@ -25,6 +25,11 @@ elif [[ "${dnnl_cpu_runtime}" == "dpcpp" ]]; then
   DNNL_CPU_RUNTIME="OMP"
   DNNL_GPU_RUNTIME="SYCL"
   DPCPP_HOST_COMPILER="${GXX}"
+  # Workaround for missing omp.h in conda-forge oneAPI DPC++ Compiler
+  # packages.
+  mkdir -p omp_include
+  ln -s "$(${GXX} -print-file-name=include)/omp.h" omp_include/omp.h
+  export CXXFLAGS="${CXXFLAGS} -isystem ${PWD}/omp_include"
 fi
 
 cmake ${CMAKE_ARGS} -GNinja \
