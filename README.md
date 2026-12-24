@@ -129,7 +129,7 @@ developers interested in improving application performance on CPUs
 and GPUs. Deep learning practitioners should use one of the
 applications enabled with oneDNN.
 
-In this package oneDNN is built with the DPC++ CPU and GPU runtimes.
+In this package oneDNN is built with the OpenMP CPU runtime and the SYCL GPU runtime.
 
 For more information visit oneDNN Github:
 https://github.com/uxlfoundation/oneDNN
